@@ -1,0 +1,50 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Похожие песни</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; margin-bottom: 20px; }
+    input { flex: 1; padding: 10px; font-size: 16px; }
+    button { padding: 10px 16px; font-size: 16px; cursor: pointer; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Поиск похожих песен</h1>
+  <p>Введите название песни на любом языке (позже сюда подключим реальный API).</p>
+
+  <form id="search-form">
+    <input id="song-input" type="text" placeholder="Например: Bohemian Rhapsody или песня на любом языке" required />
+    <button type="submit">Найти</button>
+  </form>
+
+  <div id="results"></div>
+
+  <script>
+    const form = document.getElementById('search-form');
+    const input = document.getElementById('song-input');
+    const results = document.getElementById('results');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = input.value.trim();
+      if (!query) return;
+
+      const suggestions = [
+        `Похожий трек №1 для «${query}»`,
+        `Похожий трек №2 для «${query}»`,
+        `Похожий трек №3 для «${query}»`
+      ];
+
+      results.innerHTML = suggestions
+        .map((item) => `<div class="card">${item}</div>`)
+        .join('');
+    });
+  </script>
+</body>
+</html>
+
+
